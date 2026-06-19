@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="circle">
+      <circle cx="100" cy="100" r="98"/>
+    </clipPath>
+  </defs>
+  <!-- Red background -->
+  <circle cx="100" cy="100" r="100" fill="#CC0000"/>
+  <!-- Gold border -->
+  <circle cx="100" cy="100" r="97" fill="none" stroke="#FFD700" stroke-width="3"/>
+  <!-- Black dragon silhouette - stylized dragon head facing right -->
+  <g clip-path="url(#circle)" transform="translate(100,100)">
+    <!-- Dragon body coil -->
+    <path d="M-10,-20 C-10,-60 20,-70 30,-50 C35,-40 25,-30 15,-35 
+             C10,-38 5,-45 10,-50 C15,-55 25,-50 20,-40" 
+          fill="#1a1a1a" stroke="none"/>
+    <!-- Dragon head -->
+    <path d="M20,-40 C25,-50 40,-55 50,-45 C55,-40 55,-30 45,-25
+             C40,-22 30,-20 25,-25 C20,-28 18,-35 20,-40Z" 
+          fill="#1a1a1a"/>
+    <!-- Dragon horns -->
+    <path d="M35,-50 L30,-65 L25,-50" fill="#1a1a1a"/>
+    <path d="M40,-48 L38,-62 L33,-48" fill="#1a1a1a"/>
+    <!-- Dragon eye -->
+    <circle cx="40" cy="-35" r="3" fill="#CC0000"/>
+    <!-- Dragon mane -->
+    <path d="M15,-25 Q10,-15 5,-10 Q0,-5 -5,-8" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+    <path d="M18,-22 Q12,-12 8,-5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+    <!-- Dragon whiskers -->
+    <path d="M45,-25 Q55,-20 60,-15" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+    <path d="M43,-22 Q53,-17 58,-10" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+    <!-- Fire breath -->
+    <path d="M50,-25 Q60,-20 65,-15 Q70,-10 60,-8 Q65,-12 55,-18" 
+          fill="#FF6600" opacity="0.6"/>
+  </g>
+</svg>

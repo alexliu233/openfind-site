@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>安飞智能科技</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='100' fill='%23006'/%3E%3Ctext x='100' y='130' text-anchor='middle' fill='%23fff' font-size='120' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#1d1d1f;
+  --ink-muted-80:#333;
+  --ink-muted-48:#7a7a7a;
+  --canvas:#fff;
+  --parchment:#f5f5f7;
+  --hairline:#e0e0e0;
+  --primary:#0066cc;
+  --primary-focus:#0071e3;
+  --surface-black:#000;
+  --font-body:'SF Pro Text','Noto Sans SC',system-ui,-apple-system,sans-serif;
+  --font-display:'SF Pro Display','Noto Sans SC',system-ui,-apple-system,sans-serif;
+  --radius-sm:8px;
+  --radius-lg:18px;
+  --spacing-sm:12px;
+  --spacing-md:17px;
+  --spacing-lg:24px;
+  --spacing-xxl:48px;
+}
+html{font-size:16px}
+body{
+  font-family:var(--font-body);
+  background:var(--parchment);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.47;
+  letter-spacing:-0.374px;
+}
+/* Nav */
+.nav{
+  background:var(--surface-black);
+  color:#fff;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 var(--spacing-lg);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.nav-brand{
+  font-family:var(--font-display);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:-0.224px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.nav-logo{
+  width:24px;height:24px;
+  border-radius:50%;
+  background:radial-gradient(circle,#1a1a2e,#000);
+  border:1.5px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;flex-shrink:0;
+}
+.nav-logo svg{width:100%;height:100%}
+.nav-links{display:flex;gap:4px}
+.nav-link{
+  padding:6px 12px;
+  font-size:12px;
+  color:rgba(255,255,255,0.6);
+  text-decoration:none;
+  border-radius:var(--radius-sm);
+  transition:all 0.2s;
+  letter-spacing:-0.12px;
+}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,0.08)}
+.nav-link.active{color:var(--primary);font-weight:600}
+
+/* Hero */
+.hero{
+  background:var(--canvas);
+  padding:80px 0;
+  text-align:center;
+  border-bottom:1px solid var(--hairline);
+}
+.hero-inner{max-width:980px;margin:0 auto;padding:0 var(--spacing-lg)}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:48px;
+  font-weight:600;
+  line-height:1.1;
+  letter-spacing:-0.374px;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.hero .lead{
+  font-size:17px;
+  font-weight:400;
+  color:var(--ink-muted-48);
+  margin-bottom:48px;
+}
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--hairline);
+  border:1px solid var(--hairline);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+.stat-cell{
+  background:var(--canvas);
+  padding:24px;
+  text-align:center;
+}
+.stat-num{
+  font-family:var(--font-display);
+  font-size:34px;font-weight:600;line-height:1.1;
+  color:var(--ink);
+}
+.stat-label{font-size:12px;color:var(--ink-muted-48);margin-top:4px}
+
+/* Quote */
+.quote-box{
+  margin-top:40px;
+  max-width:600px;
+  margin-left:auto;margin-right:auto;
+}
+#hitokoto-text{
+  font-size:15px;
+  color:var(--ink-muted-48);
+  font-style:italic;
+  line-height:1.6;
+}
+#hitokoto-from{
+  font-size:13px;
+  color:var(--ink-muted-48);
+  margin-top:8px;
+  opacity:0.7;
+}
+
+/* Subsystems */
+.subsystems{
+  max-width:980px;
+  margin:0 auto;
+  padding:48px var(--spacing-lg);
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+}
+.sub-card{
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-radius:var(--radius-lg);
+  padding:24px;
+  text-decoration:none;
+  color:var(--ink);
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:16px;
+}
+.sub-card:hover{
+  border-color:var(--primary);
+  box-shadow:0 2px 12px rgba(0,102,204,0.1);
+}
+.sub-card-icon{
+  width:48px;height:48px;
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  flex-shrink:0;
+}
+.sub-card-info h3{font-size:15px;font-weight:600;margin-bottom:2px}
+.sub-card-info p{font-size:13px;color:var(--ink-muted-48)}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:32px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .subsystems{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="100" fill="#006"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#FFD700" stroke-width="3"/>
+        <text x="100" y="130" text-anchor="middle" fill="#fff" font-size="100" font-weight="bold">A</text>
+      </svg>
+    </div>
+    安飞智能科技
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" href="/">首页</a>
+    <a class="nav-link" href="/iot/">物联网</a>
+    <a class="nav-link" href="/schedule/">排班</a>
+    <a class="nav-link" href="/wiki/">知识库</a>
+    <a class="nav-link" href="/finance/">账房</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>安飞智能科技</h1>
+    <p class="lead">ANFEI INTELLIGENT TECHNOLOGY</p>
+    <div class="stats-row">
+      <div class="stat-cell">
+        <div class="stat-num" id="statSystems">5</div>
+        <div class="stat-label">运行系统</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" id="statPersonnel">8</div>
+        <div class="stat-label">排班人员</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" id="statDuties">31</div>
+        <div class="stat-label">值班记录</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" id="statUpcoming">4</div>
+        <div class="stat-label">待来假期</div>
+      </div>
+    </div>
+    <div class="quote-box">
+      <div id="hitokoto-text">载入一言...</div>
+      <div id="hitokoto-from"></div>
+    </div>
+  </div>
+</section>
+
+<div class="subsystems">
+  <a class="sub-card" href="/iot/">
+    <div class="sub-card-icon" style="background:#e8f5e9;color:#2e7d32">📡</div>
+    <div class="sub-card-info">
+      <h3>物联网卡管理</h3>
+      <p>联通物联网卡查询与管理</p>
+    </div>
+  </a>
+  <a class="sub-card" href="/schedule/">
+    <div class="sub-card-icon" style="background:#e3f2fd;color:#1565c0">📊</div>
+    <div class="sub-card-info">
+      <h3>智能排班系统</h3>
+      <p>周日及节假日值班排班</p>
+    </div>
+  </a>
+  <a class="sub-card" href="/wiki/">
+    <div class="sub-card-icon" style="background:#fff3e0;color:#e65100">📚</div>
+    <div class="sub-card-info">
+      <h3>知识库</h3>
+      <p>团队知识管理与文档</p>
+    </div>
+  </a>
+  <a class="sub-card" href="/finance/">
+    <div class="sub-card-icon" style="background:#fce4ec;color:#c62828">💰</div>
+    <div class="sub-card-info">
+      <h3>家庭账房</h3>
+      <p>财务记账与管理</p>
+    </div>
+  </a>
+</div>
+
+<script>
+// Hitokoto
+fetch('https://v1.hitokoto.cn')
+  .then(r=>r.json())
+  .then(d=>{
+    document.getElementById('hitokoto-text').textContent = d.hitokoto;
+    document.getElementById('hitokoto-from').textContent = d.from ? '—— ' + d.from : '';
+  })
+  .catch(()=>{
+    document.getElementById('hitokoto-text').textContent = '"务实温和有主见，不争一时争一世。"';
+    document.getElementById('hitokoto-from').textContent = '—— 安飞智能';
+  });
+
+// Load stats from scheduling system
+fetch('/api/stats')
+  .then(r=>r.json())
+  .then(d=>{
+    document.getElementById('statPersonnel').textContent = d.total_persons || 0;
+    document.getElementById('statDuties').textContent = d.total_duties || 0;
+    document.getElementById('statUpcoming').textContent = d.upcoming_holidays || 0;
+  })
+  .catch(()=>{});
+</script>
+
+</body>
+</html>
